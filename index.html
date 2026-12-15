@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KBR VPN</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d14;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 20px;
+}
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #54d6a0;
+  margin-top: 45px;
+}
+.subtitle { color: #9aa8b7; margin-top: 8px; }
+.card {
+  background: #121e2b;
+  border: 1px solid #26384b;
+  border-radius: 22px;
+  padding: 25px;
+  margin-top: 45px;
+}
+.status { color: #9aa8b7; margin-bottom: 20px; }
+.connect {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 5px solid #54d6a0;
+  background: #18352e;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.info { margin-top: 30px; color: #aab8c7; line-height: 2; }
+.footer { margin-top: 55px; color: #657587; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="logo">KBR VPN</div>
+<div class="subtitle">Твоя связь без границ</div>
+<div class="card">
+  <div class="status" id="status">Не подключено</div>
+  <button class="connect" onclick="toggleVPN()">ВКЛ</button>
+  <div class="info">
+    Регион: KBR<br>
+    Защищённое соединение<br>
+    Тариф: Не выбран
+  </div>
+</div>
+<div class="footer">KBR VPN © 2026</div>
+<script>
+let connected = false;
+function toggleVPN() {
+  connected = !connected;
+  document.getElementById('status').textContent =
+    connected ? 'Интерфейс включён' : 'Не подключено';
+}
+</script>
+</body>
+</html>
