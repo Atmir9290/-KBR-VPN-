@@ -1,0 +1,7 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#080d14"/>
+  <path d="M256 65 L425 160 L425 350 L256 447 L87 350 L87 160 Z" fill="none" stroke="#54d6a0" stroke-width="15"/>
+  <text x="256" y="280" text-anchor="middle" font-size="110" font-weight="bold" fill="white">KBR</text>
+  <path d="M150 340 L256 290 L362 340" fill="none" stroke="#54d6a0" stroke-width="13"/>
+</svg>
