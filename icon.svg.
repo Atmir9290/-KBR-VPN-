@@ -1,20 +1,32 @@
 
-{
-  "name": "KBR VPN",
-  "short_name": "KBR VPN",
-  "description": "Официальное приложение KBR VPN",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#080d14",
-  "theme_color": "#080d14",
-  "lang": "ru",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
-}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="flag">
+      <rect x="36" y="65" width="440" height="330" rx="35"/>
+    </clipPath>
+    <clipPath id="emblem">
+      <circle cx="256" cy="230" r="91"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" rx="100" fill="#080d14"/>
+
+  <g clip-path="url(#flag)">
+    <rect x="36" y="65" width="440" height="110" fill="#2F9AFF"/>
+    <rect x="36" y="175" width="440" height="110" fill="#FFFFFF"/>
+    <rect x="36" y="285" width="440" height="110" fill="#00933D"/>
+
+    <g clip-path="url(#emblem)">
+      <rect x="165" y="139" width="182" height="91" fill="#2F9AFF"/>
+      <rect x="165" y="230" width="182" height="91" fill="#00933D"/>
+      <path d="M170 241 L225 183 L248 211 L280 165 L344 241 Z"
+        fill="white"/>
+    </g>
+    <circle cx="256" cy="230" r="91"
+      fill="none" stroke="white" stroke-width="5"/>
+  </g>
+
+  <text x="256" y="465" text-anchor="middle"
+    font-size="55" font-weight="bold"
+    fill="white" letter-spacing="8">KBR</text>
+</svg>
