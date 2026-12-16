@@ -4,91 +4,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KBR VPN</title>
-<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#080d14">
+<title>KBR VPN</title>
+
+<link rel="manifest" href="./manifest.json">
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
+  min-height: 100%;
   background: #080d14;
   color: white;
   font-family: Arial, sans-serif;
+}
+
+body {
   text-align: center;
   padding: 35px 20px;
 }
 
-/* ПОЛНОЭКРАННАЯ ЗАСТАВКА */
+/* ЗАСТАВКА */
 #welcome {
   position: fixed;
   inset: 0;
   z-index: 100;
   background: #080d14;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
   animation: welcomeHide 1s ease 6s forwards;
 }
 
 #welcome img {
-  position: absolute;
   width: 100%;
   height: 100%;
-  left: 0;
-  top: 0;
   object-fit: contain;
   object-position: center center;
   display: block;
-}
-
-.logo {
-  font-size: 38px;
-  font-weight: bold;
-  color: #54d6a0;
-  margin-top: 45px;
-}
-
-.subtitle {
-  color: #9aa8b7;
-  margin-top: 8px;
-}
-
-.card {
-  background: #121e2b;
-  border: 1px solid #26384b;
-  border-radius: 22px;
-  padding: 25px;
-  margin-top: 45px;
-}
-
-.status {
-  color: #9aa8b7;
-  margin-bottom: 20px;
-}
-
-.connect {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  border: 5px solid #54d6a0;
-  background: #18352e;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-}
-
-.info {
-  margin-top: 30px;
-  color: #aab8c7;
-  line-height: 2;
-}
-
-.footer {
-  margin-top: 55px;
-  color: #657587;
-  font-size: 12px;
 }
 
 @keyframes welcomeHide {
@@ -98,40 +55,121 @@ body {
     pointer-events: none;
   }
 }
+
+/* ЛОГОТИП */
+.logo {
+  font-size: 40px;
+  font-weight: bold;
+  color: #54d6a0;
+  margin-top: 45px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #9aa8b7;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* ОСНОВНАЯ КАРТОЧКА */
+.card {
+  max-width: 420px;
+  margin: 45px auto 0;
+  background: #121e2b;
+  border: 1px solid #26384b;
+  border-radius: 24px;
+  padding: 30px 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.status {
+  color: #9aa8b7;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+.connect {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 5px solid #54d6a0;
+  background: #18352e;
+  color: white;
+  font-size: 21px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.connect:active {
+  transform: scale(0.95);
+}
+
+.info {
+  margin-top: 30px;
+  color: #aab8c7;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.footer {
+  margin-top: 55px;
+  color: #657587;
+  font-size: 12px;
+}
 </style>
 </head>
 
 <body>
 
+<!-- ЗАСТАВКА -->
 <div id="welcome">
-  <img src="./splash.PNG" alt="KBR VPN — Эльбрус">
+  <img src="./splash.PNG" alt="KBR VPN">
 </div>
 
+<!-- ГЛАВНЫЙ ЭКРАН -->
 <div class="logo">KBR VPN</div>
-<div class="subtitle">Твоя связь без границ</div>
+
+<div class="subtitle">
+  Твоя связь без границ
+</div>
 
 <div class="card">
-  <div class="status" id="status">Не подключено</div>
-  <button class="connect" onclick="toggleVPN()">ВКЛ</button>
+
+  <div class="status" id="status">
+    Не подключено
+  </div>
+
+  <button class="connect" id="connectButton" onclick="toggleVPN()">
+    ВКЛ
+  </button>
 
   <div class="info">
     Регион: KBR<br>
     Защищённое соединение<br>
     Тариф: Не выбран
   </div>
+
 </div>
 
-<div class="footer">KBR VPN © 2026</div>
+<div class="footer">
+  KBR VPN © 2026
+</div>
 
 <script>
 let connected = false;
 
 function toggleVPN() {
   connected = !connected;
-  document.getElementById('status').textContent =
-    connected ? 'Интерфейс включён' : 'Не подключено';
+
+  document.getElementById("status").textContent =
+    connected ? "Интерфейс включён" : "Не подключено";
+
+  document.getElementById("connectButton").textContent =
+    connected ? "ВЫКЛ" : "ВКЛ";
 }
 
+/* РЕГИСТРАЦИЯ SERVICE WORKER */
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js");
