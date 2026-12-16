@@ -7,9 +7,9 @@
 <title>KBR VPN</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#080d14">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #080d14;
@@ -18,60 +18,60 @@ body {
   text-align: center;
   padding: 35px 20px;
 }
+
 #welcome {
   position: fixed;
   inset: 0;
   z-index: 10;
-  background: radial-gradient(circle at center, #18352e, #080d14 70%);
+  background: #080d14;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 25px;
-  animation: disappear 1s ease 6s forwards;
+  padding: 20px;
+  animation: hideWelcome 1s ease 6s forwards;
 }
-.welcome-flag img {
-  width: 90px;
-  height: 90px;
+
+.welcome-photo {
+  width: 100%;
+  max-width: 430px;
+  max-height: 65vh;
   object-fit: contain;
-  animation: appear 1.2s ease both;
+  border-radius: 18px;
+  box-shadow: 0 0 35px #54d6a044;
 }
-.elbrus {
-  width: min(340px, 90vw);
-  margin: 15px 0;
-  animation: appear 1.5s ease .4s both;
-}
-.welcome-logo {
+
+.greeting-green {
   color: #54d6a0;
-  font-size: 38px;
+  font-size: 27px;
   font-weight: bold;
-  letter-spacing: 3px;
-  animation: appear 1s ease .8s both;
-}
-.welcome-title {
-  font-size: 29px;
-  font-weight: bold;
-  margin-top: 20px;
-  animation: appear 1s ease 1.2s both;
-}
-.welcome-subtitle {
-  color: #54d6a0;
-  font-size: 23px;
-  margin-top: 10px;
-  animation: appear 1s ease 1.5s both;
-}
-.welcome-note {
-  color: #9aa8b7;
   margin-top: 18px;
-  animation: appear 1s ease 1.8s both;
 }
+
+.greeting-blue {
+  color: #319cff;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.welcome-note {
+  color: #aab8c7;
+  margin-top: 12px;
+}
+
 .logo {
   font-size: 38px;
   font-weight: bold;
   color: #54d6a0;
   margin-top: 45px;
 }
-.subtitle { color: #9aa8b7; margin-top: 8px; }
+
+.subtitle {
+  color: #9aa8b7;
+  margin-top: 8px;
+}
+
 .card {
   background: #121e2b;
   border: 1px solid #26384b;
@@ -79,7 +79,12 @@ body {
   padding: 25px;
   margin-top: 45px;
 }
-.status { color: #9aa8b7; margin-bottom: 20px; }
+
+.status {
+  color: #9aa8b7;
+  margin-bottom: 20px;
+}
+
 .connect {
   width: 145px;
   height: 145px;
@@ -89,36 +94,36 @@ body {
   color: white;
   font-size: 20px;
   font-weight: bold;
-  cursor: pointer;
 }
-.info { margin-top: 30px; color: #aab8c7; line-height: 2; }
-.footer { margin-top: 55px; color: #657587; font-size: 12px; }
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+
+.info {
+  margin-top: 30px;
+  color: #aab8c7;
+  line-height: 2;
 }
-@keyframes disappear {
-  to { opacity: 0; visibility: hidden; }
+
+.footer {
+  margin-top: 55px;
+  color: #657587;
+  font-size: 12px;
+}
+
+@keyframes hideWelcome {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <div id="welcome">
-  <div class="welcome-flag">
-    <img src="./icon.svg" alt="Флаг KBR">
-  </div>
-
-  <svg class="elbrus" viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-    <path d="M5 140 L75 70 L112 90 L177 12 L220 72 L246 45 L355 140 Z" fill="#263e53"/>
-    <path d="M130 68 L177 12 L220 72 L198 55 L180 62 L165 45 Z" fill="white"/>
-    <path d="M75 70 L112 90 L94 84 L84 78 Z" fill="#d9e8f5"/>
-    <path d="M5 140 L75 70 L112 90 L177 12 L220 72 L246 45 L355 140" fill="none" stroke="#54d6a0" stroke-width="2"/>
-  </svg>
-
-  <div class="welcome-logo">KBR VPN</div>
-  <div class="welcome-title">Фыкъеблагъэ!</div>
-  <div class="welcome-subtitle">Сау келигиз!</div>
+  <img class="welcome-photo" src="./welcome.png" alt="Эльбрус и KBR VPN">
+  <div class="greeting-green">Фыкъеблагъэ!</div>
+  <div class="greeting-blue">Сау келигиз!</div>
   <div class="welcome-note">Добро пожаловать</div>
 </div>
 
@@ -152,5 +157,6 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
