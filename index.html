@@ -8,7 +8,9 @@
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#080d14">
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -121,7 +123,12 @@ body {
 <body>
 
 <div id="welcome">
-  <img class="welcome-photo" src="./welcome.png" alt="Эльбрус и KBR VPN">
+  <img
+    class="welcome-photo"
+    src="./IMG_4363.png"
+    alt="Эльбрус и KBR VPN"
+  >
+
   <div class="greeting-green">Фыкъеблагъэ!</div>
   <div class="greeting-blue">Сау келигиз!</div>
   <div class="welcome-note">Добро пожаловать</div>
@@ -132,7 +139,9 @@ body {
 
 <div class="card">
   <div class="status" id="status">Не подключено</div>
+
   <button class="connect" onclick="toggleVPN()">ВКЛ</button>
+
   <div class="info">
     Регион: KBR<br>
     Защищённое соединение<br>
@@ -147,6 +156,7 @@ let connected = false;
 
 function toggleVPN() {
   connected = !connected;
+
   document.getElementById('status').textContent =
     connected ? 'Интерфейс включён' : 'Не подключено';
 }
@@ -160,3 +170,4 @@ if ("serviceWorker" in navigator) {
 
 </body>
 </html>
+
