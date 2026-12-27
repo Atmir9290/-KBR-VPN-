@@ -1,5 +1,5 @@
-const CACHE_NAME = "kbr-vpn-v4";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./splash.PNG"];
+const CACHE_NAME = "kbr-vpn-v5";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./splash.PNG", "./zayukovo-gate.webp"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME)
