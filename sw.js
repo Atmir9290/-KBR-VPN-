@@ -1,5 +1,5 @@
-const CACHE_NAME = "kbr-vpn-v6";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./splash.PNG", "./zayukovo-gate.webp", "./kbr-night-valley.webp"];
+const CACHE_NAME = "kbr-vpn-v7";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./splash.PNG", "./zayukovo-gate.webp", "./kbr-night-valley.webp", "./app-icon.svg", "./app-icon-192.png", "./app-icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME)

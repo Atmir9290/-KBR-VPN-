@@ -10,8 +10,8 @@
 
 <title>KBR VPN</title>
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./app-icon-192.png">
 
 <style>
 * {
@@ -582,6 +582,31 @@ body::before {
   .instrument .metric-icon { width: 19px; height: 19px; flex-basis: 19px; }
   .photo-ready .gate-interior { gap: 12px; }
 }
+/* National symbols, mounted on the two sides of the arch. */
+.heritage-flag {
+  position: absolute;
+  top: 54%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: min(70px, 17%);
+  aspect-ratio: 1.65;
+  border: 1px solid #9fa0a477;
+  border-radius: 5px;
+  padding: 3px;
+  background: linear-gradient(135deg,#a5a8ad, #393d44 38%, #161a20 72%, #797d82);
+  box-shadow: 0 4px 11px #000b, inset 0 1px 1px #fff3, 0 0 6px #b51a1a28;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.heritage-flag.left { left: 7%; }
+.heritage-flag.right { right: 7%; }
+.heritage-flag svg { width: 100%; height: auto; max-height: 100%; display: block; border-radius: 2px; }
+@media (max-width: 340px) {
+  .heritage-flag { width: 16%; padding: 2px; }
+  .heritage-flag.left { left: 5%; }
+  .heritage-flag.right { right: 5%; }
+}
 </style>
 </head>
 
@@ -650,6 +675,31 @@ body::before {
 
   </div>
   <div class="control-note">KBR · ЗАЮКОВО</div>
+  <!-- Circassian design: https://commons.wikimedia.org/wiki/File:Flag_of_Adygea.svg (public domain).
+       Balkar blue-and-white flag geometry: https://commons.wikimedia.org/wiki/File:Ethnic_flag_of_the_Balkar_and_Karachay_peoples_(Karachay-Balkaria).svg (public domain). -->
+  <div class="heritage-flag left" role="img" aria-label="Черкесский флаг, 12 золотых звёзд и 3 стрелы"><svg aria-hidden="true" focusable="false" viewBox="-1966 0 3932 1966" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="-1966" width="3932" height="1966" fill="#296912"/>
+<g fill="#FDFC02">
+<path id="kbr-circ-star" d="M0 488l22.96 70.67h74.3L37.15 602.34 60.11 673 0 629.33-60.11 673l22.96-70.66-60.11-43.67h74.3Z"/>
+<path id="kbr-circ-arrow" d="M0 781 32 963 11 983v687l22 23v171L0 1831l-33 33V1693l22-23V983l-21-20Z"/>
+<use xlink:href="#kbr-circ-star" y="-392"/>
+<g id="kbr-circ-half">
+<use xlink:href="#kbr-circ-star" x="486"/>
+<use xlink:href="#kbr-circ-star" x="486" y="-314"/>
+<use xlink:href="#kbr-circ-star" x="923" y="-93"/>
+<use xlink:href="#kbr-circ-star" x="1271" y="255"/>
+<use xlink:href="#kbr-circ-star" x="1494" y="693"/>
+<use xlink:href="#kbr-circ-arrow" transform="rotate(40,0,1326)"/>
+</g>
+<use xlink:href="#kbr-circ-half" transform="scale(-1,1)"/>
+</g>
+</svg></div>
+  <div class="heritage-flag right" role="img" aria-label="Балкарский флаг, белые полосы и Эльбрус"><svg viewBox="0 0 114.3 76.2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <rect width="114.3" height="76.2" fill="#0099ff"/>
+  <rect y="7.7611" width="114.3" height="9.8778" fill="#fff"/>
+  <polygon points="28.7698,47.0418 85.0194,47.2722 64.895,33.1847 57.2162,38.5472 49.0299,33.1521" fill="#fff"/>
+  <rect y="58.5611" width="114.3" height="9.8778" fill="#fff"/>
+</svg></div>
 </div>
 
 <section aria-label="Сведения о соединении">

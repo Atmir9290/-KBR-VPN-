@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#30343c"/><stop offset=".5" stop-color="#0d1117"/><stop offset="1" stop-color="#030609"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#747981"/><stop offset=".5" stop-color="#151a20"/><stop offset="1" stop-color="#454a50"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f2f4f8"/><stop offset=".32" stop-color="#c5cbd1"/><stop offset=".6" stop-color="#838b93"/><stop offset="1" stop-color="#e0e4e6"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7a66"/><stop offset=".45" stop-color="#ff342d"/><stop offset="1" stop-color="#9d171b"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ed282c" stop-opacity=".14"/><stop offset="1" stop-color="#ed282c" stop-opacity="0"/></radialGradient>
+    <filter id="led"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#080b10"/>
+  <rect x="14" y="14" width="484" height="484" rx="101" fill="url(#bg)" stroke="url(#rim)" stroke-width="5"/>
+  <rect x="24" y="24" width="464" height="464" rx="91" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
+  <ellipse cx="256" cy="210" rx="225" ry="206" fill="url(#glow)"/>
+  <!-- Illuminated gate inspired by the Zayukovo entrance. -->
+  <path d="M92 276V112h328v164" fill="none" stroke="#1b1e23" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M92 276V112h328v164" fill="none" stroke="#e72d32" stroke-width="12" filter="url(#led)" opacity=".8"/>
+  <path d="M92 276V112h328v164" fill="none" stroke="url(#red)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 128H402" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
+  <!-- Double summit of Elbrus, in silver. -->
+  <path d="M123 260l73-87 35 37 41-53 117 103h-65l-36-35-14 16-43-13-24 29h-36l21-27-15-17-40 47z" fill="url(#steel)"/>
+  <path d="M151 263h210" stroke="#d3d8df" stroke-opacity=".25" stroke-width="2"/>
+  <!-- Custom letterforms, no font dependency. -->
+  <g fill="url(#steel)" stroke="#dce0e5" stroke-width=".85">
+    <path d="M107 311h20v42l35-42h27l-44 51 46 58h-27l-37-47v47h-20z"/>
+    <path fill-rule="evenodd" d="M207 311h43c26 0 40 11 40 28 0 13-7 21-18 25 15 4 25 14 25 27 0 19-16 29-43 29h-47zm20 18v27h23c13 0 20-5 20-14s-7-13-20-13zm0 44v29h27c15 0 22-5 22-14s-8-15-22-15z"/>
+    <path fill-rule="evenodd" d="M319 311h46c29 0 45 13 45 35 0 17-11 29-27 33l33 41h-26l-31-39h-20v39h-20zm20 18v34h25c16 0 25-6 25-17 0-12-9-17-25-17z"/>
+  </g>
+  <path d="M173 443h166" stroke="#e9504d" stroke-width="4" stroke-linecap="round"/>
+</svg>
