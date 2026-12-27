@@ -157,23 +157,86 @@ body {
   font-size: 16px;
 }
 
-.connect {
-  width: 145px;
-  height: 145px;
-  max-width: 42vw;
-  max-height: 42vw;
-  border-radius: 50%;
-  border: 5px solid #54d6a0;
-  background: #18352e;
-  color: white;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
+/* Дорожный указатель: отсылка к родному селу. */
+.village-sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 90%;
+  margin: -5px auto 16px;
+  position: relative;
+}
+.sign-board {
+  background: linear-gradient(175deg, #f8fafc, #d9e3ea 65%, #b4c0cb);
+  border: 2px solid #060b10;
+  outline: 1px solid #dde7ed;
+  border-radius: 3px;
+  color: #141d25;
+  letter-spacing: 2px;
+  font-size: clamp(15px, 4vw, 19px);
+  font-weight: 900;
+  padding: 8px 17px;
+  box-shadow: 1px 5px 8px #03080eaa, inset 0 1px 1px #fff;
+  position: relative;
+  z-index: 1;
+}
+.sign-post {
+  height: 28px;
+  width: 7px;
+  background: linear-gradient(90deg, #394853, #a5b1b8 45%, #536371 75%, #24323d);
+  border-radius: 0 0 2px 2px;
+  box-shadow: 3px 4px 6px #03080eaa;
 }
 
-.connect:active {
-  transform: scale(.96);
+/* Кнопка в стиле физического выключателя. */
+.switch-mount {
+  width: min(174px, 52vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  padding: 10px;
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid #35495b;
+  background: linear-gradient(145deg, #1d2c3b, #0b121a 66%);
+  box-shadow: inset 0 2px 3px #ffffff15, 0 9px 18px #0007;
 }
+.connect {
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  border-radius: 50%;
+  border: 3px solid #52616e;
+  color: #cbd7e0;
+  background: radial-gradient(ellipse at 34% 20%, #475668, #253341 54%, #182531 86%);
+  box-shadow: 0 7px 0 #0b131b, 0 11px 16px #0008, inset 0 2px 3px #ffffff38, inset 0 -3px 6px #0008;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s, color .2s, border-color .2s;
+}
+.connect .power-icon { width: 44px; height: 44px; color: #96a9b5; filter: drop-shadow(0 1px 1px #000); }
+.connect[aria-pressed="true"] {
+  border-color: #57d6a0;
+  color: #c7ffe6;
+  box-shadow: 0 7px 0 #0b131b, 0 11px 16px #0008, 0 0 17px #54d6a055, inset 0 2px 3px #ffffff28, inset 0 -3px 6px #0008;
+}
+.connect[aria-pressed="true"] .power-icon { color: #54d6a0; filter: drop-shadow(0 0 7px #54d6a080); }
+.connect:active {
+  transform: translateY(5px) scale(.98);
+  box-shadow: 0 2px 0 #0b131b, 0 5px 9px #0008, inset 0 3px 7px #0006;
+}
+.connect:focus-visible { outline: 3px solid #52a9ff; outline-offset: 6px; }
+@media(prefers-reduced-motion: reduce) { .connect { transition: none; } }
 
 .info {
   margin-top: 30px;
@@ -217,13 +280,23 @@ body {
 <div class="card">
   <div class="status" id="status">Не подключено</div>
 
-  <button class="connect" id="connectButton" onclick="toggleVPN()">
-    ВКЛ
-  </button>
+  <div class="village-sign" aria-label="Заюково">
+    <span class="sign-board">ЗАЮКОВО</span>
+    <span class="sign-post" aria-hidden="true"></span>
+  </div>
+
+  <div class="switch-mount">
+    <button class="connect" type="button" id="connectButton" aria-pressed="false" onclick="toggleVPN()">
+      <svg class="power-icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
+        <path d="M24 5v17M12.7 12.7a17 17 0 1 0 22.6 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span id="connect-label">ВКЛ</span>
+    </button>
+  </div>
 
   <div class="info">
     Регион: KBR<br>
-    Защищённое соединение<br>
+    VPN-соединение: не установлено<br>
     Тариф: Не выбран
   </div>
 </div>
@@ -240,8 +313,9 @@ function toggleVPN() {
   document.getElementById("status").textContent =
     connected ? "Интерфейс включён" : "Не подключено";
 
-  document.getElementById("connectButton").textContent =
-    connected ? "ВЫКЛ" : "ВКЛ";
+  document.getElementById("connectButton").setAttribute("aria-pressed", String(connected));
+  document.getElementById("connect-label").textContent = connected ? "ВЫКЛ" : "ВКЛ";
+  if (typeof navigator.vibrate === "function") navigator.vibrate(12);
 }
 
 // Progress represents finished startup tasks, not elapsed time.
