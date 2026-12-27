@@ -1,4 +1,4 @@
-const CACHE_NAME = "kbr-vpn-v3";
+const CACHE_NAME = "kbr-vpn-v4";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./icon-192.png", "./icon-512.png", "./splash.PNG"];
 
 self.addEventListener("install", event => {

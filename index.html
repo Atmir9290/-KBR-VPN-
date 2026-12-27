@@ -139,54 +139,90 @@ body {
   font-size: 15px;
 }
 
-/* КАРТОЧКА */
+/* Каменная въездная арка Заюково, по референсу. */
 .card {
   width: 100%;
-  max-width: 420px;
-  margin: 45px auto 0;
-  padding: 30px 20px;
-  background: #121e2b;
-  border: 1px solid #26384b;
-  border-radius: 25px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.3);
-}
-
-.status {
-  color: #9aa8b7;
-  margin-bottom: 25px;
-  font-size: 16px;
-}
-
-/* Дорожный указатель: отсылка к родному селу. */
-.village-sign {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: max-content;
-  max-width: 90%;
-  margin: -5px auto 16px;
+  max-width: 440px;
+  margin: 35px auto 0;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 5px 5px 18px 18px;
+  border: 1px solid #29313a;
+  box-shadow: 0 20px 50px #0009;
+  background: linear-gradient(180deg,#121b25, #10151c 55%, #080c12);
+  --pier-size: clamp(29px, 9.5vw, 46px);
 }
-.sign-board {
-  background: linear-gradient(175deg, #f8fafc, #d9e3ea 65%, #b4c0cb);
-  border: 2px solid #060b10;
-  outline: 1px solid #dde7ed;
-  border-radius: 3px;
-  color: #141d25;
-  letter-spacing: 2px;
-  font-size: clamp(15px, 4vw, 19px);
+.gate-landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.gate-pier {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: var(--pier-size);
+  background: linear-gradient(90deg, #0006, transparent 26%, #0002 70%, #0009), url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2272%22%20height%3D%2248%22%20viewBox%3D%220%200%2072%2048%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22stone%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23556067%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%233c444b%22%2F%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%232a3137%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231b2025%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22grain%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.21%22%20numOctaves%3D%223%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%2272%22%20height%3D%2248%22%20fill%3D%22%2314191e%22%2F%3E%3Cg%20fill%3D%22url%28%23stone%29%22%20stroke%3D%22%2314191d%22%20stroke-width%3D%221.5%22%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2223%22%20height%3D%2214%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%221%22%20width%3D%2246%22%20height%3D%2214%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2216%22%20width%3D%2239%22%20height%3D%2215%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2241%22%20y%3D%2216%22%20width%3D%2230%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2232%22%20width%3D%2218%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2232%22%20width%3D%2231%22%20height%3D%2215%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2252%22%20y%3D%2232%22%20width%3D%2219%22%20height%3D%2215%22%20rx%3D%222%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%2272%22%20height%3D%2248%22%20filter%3D%22url%28%23grain%29%22%20opacity%3D%22.15%22%20style%3D%22mix-blend-mode%3Aoverlay%22%2F%3E%3C%2Fsvg%3E");
+  background-size: auto, 62px 42px;
+  border-top: 5px solid #555a5e;
+  border-bottom: 5px solid #292d31;
+  box-shadow: inset 0 1px 1px #ffffff38;
+}
+.gate-pier.left {
+  left: 0;
+  border-right: 2px solid #e54040;
+  box-shadow: inset -6px 0 11px #e617175c, 7px 0 22px #ff171730, inset 0 1px 1px #ffffff38;
+}
+.gate-pier.right {
+  right: 0;
+  border-left: 2px solid #e54040;
+  box-shadow: inset 6px 0 11px #e617175c, -7px 0 22px #ff171730, inset 0 1px 1px #ffffff38;
+}
+.gate-beam {
+  position: relative;
+  z-index: 2;
+  margin: 17px calc(var(--pier-size) - 4px) 0;
+  min-height: 65px;
+  padding: 11px 6px 15px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(178deg,#23272b 0%, #131619 52%, #0c0e12 100%);
+  border-top: 2px solid #dc383b;
+  border-bottom: 3px solid #ff3038;
+  box-shadow: 0 7px 18px #f718184d, inset 0 -7px 16px #db111133;
+}
+.gate-title {
+  color: #d3d5d6;
+  font-size: clamp(21px, 6.3vw, 34px);
   font-weight: 900;
-  padding: 8px 17px;
-  box-shadow: 1px 5px 8px #03080eaa, inset 0 1px 1px #fff;
-  position: relative;
-  z-index: 1;
+  letter-spacing: .095em;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 1px 0 #f6f7f7, 0 3px 1px #090b0e, 0 4px 8px #f027275e;
 }
-.sign-post {
-  height: 28px;
-  width: 7px;
-  background: linear-gradient(90deg, #394853, #a5b1b8 45%, #536371 75%, #24323d);
-  border-radius: 0 0 2px 2px;
-  box-shadow: 3px 4px 6px #03080eaa;
+.gate-beam::before, .gate-beam::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 3px;
+  bottom: -5px;
+  background: #ffd2b8;
+  box-shadow: 0 0 6px 2px #ff3b22, 0 4px 15px 3px #f8341c80;
+}
+.gate-beam::before { left: 10%; }
+.gate-beam::after { right: 10%; }
+.gate-interior {
+  padding: 27px calc(var(--pier-size) + 10px) 22px;
+}
+.status {
+  color: #bcbdc3;
+  margin-bottom: 22px;
+  font-size: 15px;
 }
 
 /* Кнопка в стиле физического выключателя. */
@@ -239,14 +275,14 @@ body {
 @media(prefers-reduced-motion: reduce) { .connect { transition: none; } }
 
 .info {
-  margin-top: 30px;
+  margin-top: 26px;
   color: #aab8c7;
-  line-height: 2;
-  font-size: 14px;
+  line-height: 1.8;
+  font-size: clamp(11px,3.2vw,13px);
 }
 
 .footer {
-  margin-top: 50px;
+  margin-top: 35px;
   color: #657587;
   font-size: 12px;
 }
@@ -278,14 +314,28 @@ body {
 <div class="subtitle">Твоя связь без границ</div>
 
 <div class="card">
-  <div class="status" id="status">Не подключено</div>
-
-  <div class="village-sign" aria-label="Заюково">
-    <span class="sign-board">ЗАЮКОВО</span>
-    <span class="sign-post" aria-hidden="true"></span>
-  </div>
-
-  <div class="switch-mount">
+  <svg class="gate-landscape" viewBox="0 0 440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#28313c"/><stop offset="1" stop-color="#0b1017"/></linearGradient>
+      <linearGradient id="nightMountain" x2="0" y2="1"><stop stop-color="#1d2931"/><stop offset="1" stop-color="#0a1016"/></linearGradient>
+      <linearGradient id="roadFade" x2="0" y2="1"><stop stop-color="#151b23"/><stop offset="1" stop-color="#0a0d11"/></linearGradient>
+      <radialGradient id="redGlow"><stop stop-color="#e72d32" stop-opacity=".26"/><stop offset="1" stop-color="#c00" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="440" height="400" fill="url(#nightSky)"/>
+    <path d="M0 204 62 165 119 177 184 103 220 124 263 91 333 151 382 111 440 140V400H0Z" fill="#26333d" opacity=".8"/>
+    <path d="M0 221 60 196 104 212 149 155 193 181 246 143 296 183 362 157 440 222V400H0Z" fill="url(#nightMountain)"/>
+    <path d="M0 255 93 227 144 246 220 229 302 250 360 225 440 251V400H0Z" fill="#0c141b"/>
+    <path d="M205 245H236L368 400H72Z" fill="url(#roadFade)" opacity=".8"/>
+    <path d="M218 258 214 285M213 298 206 340M204 350 196 400" stroke="#42454b" stroke-width="1.5" opacity=".27"/>
+    <ellipse cx="46" cy="320" rx="100" ry="100" fill="url(#redGlow)"/>
+    <ellipse cx="394" cy="320" rx="100" ry="100" fill="url(#redGlow)"/>
+  </svg>
+  <div class="gate-pier left" aria-hidden="true"></div>
+  <div class="gate-pier right" aria-hidden="true"></div>
+  <div class="gate-beam"><span class="gate-title">ЗАЮКОВО</span></div>
+  <div class="gate-interior">
+    <div class="status" id="status">Не подключено</div>
+    <div class="switch-mount">
     <button class="connect" type="button" id="connectButton" aria-pressed="false" onclick="toggleVPN()">
       <svg class="power-icon" aria-hidden="true" viewBox="0 0 48 48" fill="none">
         <path d="M24 5v17M12.7 12.7a17 17 0 1 0 22.6 0" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
@@ -294,10 +344,11 @@ body {
     </button>
   </div>
 
-  <div class="info">
-    Регион: KBR<br>
-    VPN-соединение: не установлено<br>
-    Тариф: Не выбран
+    <div class="info">
+      Регион: KBR<br>
+      VPN-соединение: не установлено<br>
+      Тариф: Не выбран
+    </div>
   </div>
 </div>
 
