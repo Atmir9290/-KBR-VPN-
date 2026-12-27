@@ -500,7 +500,8 @@ body::before {
   transform: translateY(5px) scale(.98);
   box-shadow: 0 1px 0 #111216, 0 4px 9px #0008, inset 0 3px 7px #0006;
 }
-.photo-ready .switch-mount { width: min(181px, 56%, 45vw); }
+.photo-ready .switch-mount { --power-size: clamp(108px, 37vw, 150px); width: var(--power-size); height: var(--power-size); flex: 0 0 var(--power-size); aspect-ratio: 1 / 1; }
+.photo-ready .switch-mount .connect { width: 100%; height: 100%; aspect-ratio: 1 / 1; }
 .control-note {
   position: absolute;
   bottom: 8%;
@@ -585,10 +586,10 @@ body::before {
 /* National symbols, mounted on the two sides of the arch. */
 .heritage-flag {
   position: absolute;
-  top: 54%;
+  top: 42%;
   transform: translateY(-50%);
   z-index: 4;
-  width: min(70px, 17%);
+  width: 12.2%;
   aspect-ratio: 1.65;
   border: 1px solid #9fa0a477;
   border-radius: 5px;
@@ -599,13 +600,11 @@ body::before {
   place-items: center;
   pointer-events: none;
 }
-.heritage-flag.left { left: 7%; }
-.heritage-flag.right { right: 7%; }
+.heritage-flag.left { left: 1.2%; }
+.heritage-flag.right { right: 1.2%; }
 .heritage-flag svg { width: 100%; height: auto; max-height: 100%; display: block; border-radius: 2px; }
 @media (max-width: 340px) {
-  .heritage-flag { width: 16%; padding: 2px; }
-  .heritage-flag.left { left: 5%; }
-  .heritage-flag.right { right: 5%; }
+  .heritage-flag { padding: 2px; }
 }
 </style>
 </head>
