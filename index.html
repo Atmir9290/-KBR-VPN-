@@ -37,7 +37,7 @@ body {
   text-align: center;
 }
 
-/* ЗАСТАВКА */
+/* Полноэкранное приветствие: изображение без рамки, индикатор поверх фото. */
 #welcome {
   position: fixed;
   inset: 0;
@@ -45,16 +45,20 @@ body {
   width: 100%;
   height: 100%;
   height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: max(10px, env(safe-area-inset-top)) 12px
-           max(16px, env(safe-area-inset-bottom));
+  display: block;
   overflow: hidden;
   background: #080d14;
+  isolation: isolate;
   transition: opacity .32s ease, visibility .32s ease;
+}
+#welcome::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #080d14 url("./splash.PNG") center / cover no-repeat;
+  filter: blur(26px) brightness(.42);
+  transform: scale(1.08);
+  z-index: -1;
 }
 #welcome[hidden] { display: none; }
 #welcome.ready {
@@ -63,21 +67,28 @@ body {
   pointer-events: none;
 }
 .welcome-art {
-  position: relative;
-  width: min(100%, 520px, calc((100dvh - 122px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .62));
-  aspect-ratio: 941 / 1515;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  flex: 0 1 auto;
-  border-radius: 12px;
   background: linear-gradient(160deg, #102641, #080d14);
 }
 .welcome-art img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  object-fit: cover;
+  object-position: center center;
+}
+.welcome-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 82%, #080d1400 86%, #080d1455 89%, #080d14df 92%, #080d14 93.5%, #080d14 100%);
 }
 .welcome-art.image-unavailable img { display: none; }
 .welcome-fallback {
@@ -92,7 +103,12 @@ body {
 .welcome-fallback span:last-child { color: #38aaff; font-size: .55em; }
 .welcome-art.image-loaded .welcome-fallback { display: none; }
 .welcome-loading {
-  width: min(83%, 340px);
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: max(42px, calc(env(safe-area-inset-bottom) + 22px));
+  transform: translateX(-50%);
+  width: min(81%, 340px);
   text-align: left;
 }
 .loading-label {
@@ -101,8 +117,9 @@ body {
   justify-content: space-between;
   gap: 12px;
   font-size: 13px;
-  color: #b7c8d8;
+  color: #e2eaf1;
   min-height: 20px;
+  text-shadow: 0 1px 5px #000, 0 2px 8px #000;
 }
 #loading-value { color: #54d6a0; font-variant-numeric: tabular-nums; font-weight: 700; }
 .loading-track {
@@ -110,7 +127,8 @@ body {
   margin-top: 9px;
   overflow: hidden;
   border-radius: 99px;
-  background: #203447;
+  background: #42607580;
+  box-shadow: inset 0 1px 2px #0009;
 }
 .loading-fill {
   width: 0;
@@ -119,6 +137,12 @@ body {
   background: linear-gradient(90deg, #26baeb, #54d6a0);
   box-shadow: 0 0 12px #54d6a0;
   transition: width .22s ease-out;
+}
+/* Landscape/wide desktop preserves all greeting lettering on a continuous dark photo backdrop. */
+@media (min-aspect-ratio: 3/4) {
+  .welcome-art { width: min(100%, 56.28dvh); height: 100%; left: 50%; right: auto; transform: translateX(-50%); }
+  .welcome-art img { object-fit: contain; }
+  .welcome-loading { width: min(45dvh, 340px); }
 }
 @media (prefers-reduced-motion: reduce) {
   #welcome, .loading-fill { transition: none; }
@@ -586,19 +610,42 @@ body::before {
 /* National symbols, mounted on the two sides of the arch. */
 .heritage-flag {
   position: absolute;
-  top: 42%;
+  top: 28%;
   transform: translateY(-50%);
   z-index: 4;
   width: 12.2%;
   aspect-ratio: 1.65;
-  border: 1px solid #9fa0a477;
-  border-radius: 5px;
+  border: 2px solid #1c1e20;
+  border-top-color: #45413d;
+  border-bottom-color: #0b0c0e;
+  border-radius: 3px;
   padding: 3px;
-  background: linear-gradient(135deg,#a5a8ad, #393d44 38%, #161a20 72%, #797d82);
-  box-shadow: 0 4px 11px #000b, inset 0 1px 1px #fff3, 0 0 6px #b51a1a28;
+  background: linear-gradient(150deg,#24282b,#111315);
+  box-shadow: inset 0 2px 5px #000e, 0 1px 1px #8e75634d, 0 0 6px #000a;
   display: grid;
   place-items: center;
   pointer-events: none;
+}
+/* Warm LED downlight above the recessed stone plaque. */
+.heritage-flag::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -4px;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff3ce;
+  box-shadow: 0 0 4px 1px #fff1c8b0, 0 5px 11px 3px #ffd5a666;
+}
+.heritage-flag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 2px;
+  box-shadow: inset 0 4px 8px #ffdfaa27, inset 0 -2px 3px #0005;
 }
 .heritage-flag.left { left: 1.2%; }
 .heritage-flag.right { right: 1.2%; }
