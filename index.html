@@ -343,15 +343,250 @@ body {
   text-shadow: 0 1px 5px #000, 0 1px 10px #000;
 }
 
-.footer {
-  margin-top: 35px;
-  color: #657587;
+/* Единый стиль панели управления. */
+body {
+  position: relative;
+  isolation: isolate;
+  padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: #080b10;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.app-wallpaper {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+  z-index: -2;
+}
+body.wallpaper-ready .app-wallpaper { display: block; }
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #05080b38 0%, #080b1030 29%, #080b10b5 95%), radial-gradient(ellipse at 50% 40%, transparent 25%, #05080b50 100%);
+}
+#app { width: min(100%, 440px); margin: 0 auto; position: relative; }
+.app-header {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  padding: 8px 0 16px;
+  border-bottom: 1px solid #ffffff1b;
+}
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  border-radius: 13px;
+  border: 1px solid #828b9355;
+  box-shadow: inset 0 1px 2px #ffffff20, 0 6px 12px #0008;
+}
+.brand-copy { flex: 1; min-width: 0; }
+.logo {
+  margin: 0;
+  font-size: clamp(24px, 6.7vw, 32px);
+  font-weight: 850;
+  letter-spacing: .095em;
+  line-height: 1.05;
+  color: #e8ebee;
+  text-shadow: 0 2px 6px #0009;
+  white-space: nowrap;
+}
+.logo .vpn-word { color: #e56666; }
+.subtitle {
+  margin-top: 6px;
+  color: #b6bec7;
+  font-size: clamp(10px, 2.9vw, 13px);
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.brand-mark {
+  flex: 0 0 auto;
+  color: #bfc6ce;
+  font-size: 10px;
+  letter-spacing: .12em;
+  font-weight: 750;
+  border: 1px solid #686d755c;
+  border-radius: 6px;
+  background: linear-gradient(145deg,#2c3038aa,#11151bcc);
+  padding: 7px 9px;
+  box-shadow: inset 0 1px 1px #ffffff12, 0 3px 6px #0005;
+}
+.section-heading {
+  margin: 18px 1px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #afb7c1;
+  font-size: 10px;
+  letter-spacing: .15em;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+.section-heading::after {
+  content: "";
+  height: 1px;
+  background: linear-gradient(90deg, #b04a4c80, transparent);
+  flex: 1;
+  margin-left: 12px;
+}
+.card { margin-top: 0; max-width: 100%; }
+.card.photo-ready {
+  border-radius: 15px;
+  border: 1px solid #69717a66;
+  box-shadow: 0 14px 36px #000b, 0 0 20px #9a222219, inset 0 0 0 1px #ffffff14;
+}
+.photo-ready .gate-interior {
+  inset: 26% 14% 12%;
+  justify-content: flex-start;
+  gap: clamp(12px,4vw,25px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #08080b80 0, #08080b25 50%, transparent 75%);
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 100%;
+  padding: 6px 10px;
+  margin: 0 auto 15px;
+  border-radius: 999px;
+  border: 1px solid #d5d9de2b;
+  background: #0a0c11af;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  color: #f0f3f5;
+  line-height: 1.1;
   font-size: 12px;
+}
+.status::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ed6b67;
+  box-shadow: 0 0 9px #ed6b6770;
+}
+.photo-ready .status { margin: 0; font-size: clamp(11px,3vw,13px); flex-shrink: 0; }
+.gate-interior .switch-mount {
+  background: conic-gradient(from 25deg, #16181c, #7a7c7f 35deg, #24262b 72deg, #111215 160deg, #44474c 210deg, #141619 270deg, #6e7074 320deg, #16181c);
+  border: 1px solid #96989c6b;
+  box-shadow: 0 10px 24px #000c, 0 0 22px #000a, inset 0 1px 4px #d6d6d630;
+}
+.gate-interior .connect {
+  border-color: #72757a;
+  color: #e0e0e3;
+  background: radial-gradient(ellipse at 35% 20%, #44474d, #26282d 55%, #16181d 88%);
+  box-shadow: 0 6px 0 #111216, 0 10px 14px #0009, inset 0 2px 3px #ffffff32, inset 0 -3px 6px #0008;
+}
+.gate-interior .connect .power-icon { color: #c6c8cb; }
+.gate-interior .connect[aria-pressed="true"] {
+  border-color: #55d3a1;
+  box-shadow: 0 6px 0 #111216, 0 10px 14px #0009, 0 0 16px #54d6a058, inset 0 2px 3px #ffffff28;
+  color: #dcffe9;
+}
+.gate-interior .connect[aria-pressed="true"] .power-icon { color: #55d3a1; }
+.gate-interior .connect:active {
+  transform: translateY(5px) scale(.98);
+  box-shadow: 0 1px 0 #111216, 0 4px 9px #0008, inset 0 3px 7px #0006;
+}
+.photo-ready .switch-mount { width: min(181px, 56%, 45vw); }
+.control-note {
+  position: absolute;
+  bottom: 8%;
+  left: 16%;
+  right: 16%;
+  margin: 0;
+  color: #f0f0f3;
+  font-size: 9px;
+  letter-spacing: .17em;
+  text-shadow: 0 1px 6px #000, 0 1px 9px #000;
+  text-transform: uppercase;
+  z-index: 1;
+  display: none;
+}
+.photo-ready .control-note { display: block; }
+.instrument-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  text-align: left;
+}
+.instrument {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  min-height: 66px;
+  border: 1px solid #5b616b60;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #2c3038db, #12161ce8 55%, #0c0f13e8);
+  box-shadow: 0 5px 16px #0006, inset 0 1px 2px #ffffff15;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.instrument.wide { grid-column: 1 / -1; min-height: 63px; }
+.instrument .metric-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  color: #b9c0c8;
+}
+.instrument.wide .metric-icon { color: #e37f7a; }
+.metric-copy { min-width: 0; display: grid; gap: 4px; }
+.metric-label { color: #a4acb5; font-size: 10px; white-space: nowrap; }
+.metric-value {
+  color: #eef0f3;
+  font-size: clamp(12px, 3.4vw, 14px);
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.wide .metric-copy { flex: 1; }
+.connection-pill {
+  flex: 0 0 auto;
+  font-size: 9px;
+  letter-spacing: .08em;
+  color: #f2a19c;
+  border: 1px solid #b75a5a66;
+  background: #2a1316b0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+.footer {
+  margin-top: 17px;
+  padding: 3px 0 5px;
+  color: #a3aab3;
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+@media (max-width: 340px) {
+  .brand-icon { width: 43px; height: 43px; }
+  .app-header { gap: 8px; }
+  .brand-mark { padding: 6px; font-size: 9px; }
+  .instrument { padding: 9px; gap: 7px; }
+  .instrument .metric-icon { width: 19px; height: 19px; flex-basis: 19px; }
+  .photo-ready .gate-interior { gap: 12px; }
 }
 </style>
 </head>
 
 <body>
+<img class="app-wallpaper" id="app-wallpaper" src="./kbr-night-valley.webp" fetchpriority="low" alt="" aria-hidden="true">
 
 <div id="welcome" role="status" aria-label="Запуск KBR VPN">
   <div class="welcome-art" id="welcome-art">
@@ -372,9 +607,15 @@ body {
 
 <main id="app" inert aria-hidden="true">
 
-<div class="logo">KBR VPN</div>
-<div class="subtitle">Твоя связь без границ</div>
-
+<header class="app-header">
+  <img class="brand-icon" src="./icon-192.png" alt="Флаг КБР">
+  <div class="brand-copy">
+    <div class="logo">KBR <span class="vpn-word">VPN</span></div>
+    <div class="subtitle">Твоя связь без границ</div>
+  </div>
+  <div class="brand-mark">КБР</div>
+</header>
+<div class="section-heading">Управление</div>
 <div class="card" id="gate-card">
   <img id="gate-photo" class="gate-photo" src="./zayukovo-gate.webp" alt="Въездная арка Заюково, каменные столбы и красная подсветка" fetchpriority="high">
   <svg class="gate-landscape" viewBox="0 0 440 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -407,15 +648,29 @@ body {
     </button>
   </div>
 
-    <div class="info">
-      Регион: KBR<br>
-      VPN-соединение: не установлено<br>
-      Тариф: Не выбран
-    </div>
   </div>
+  <div class="control-note">KBR · ЗАЮКОВО</div>
 </div>
 
-<div class="footer">KBR VPN © 2026</div>
+<section aria-label="Сведения о соединении">
+  <div class="section-heading">Сведения о соединении</div>
+  <div class="instrument-panel">
+    <div class="instrument wide">
+      <svg class="metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="metric-copy"><span class="metric-label">VPN-соединение</span><strong class="metric-value">Не установлено</strong></div>
+      <span class="connection-pill">OFFLINE</span>
+    </div>
+    <div class="instrument">
+      <svg class="metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.8 7-12a7 7 0 1 0-14 0c0 6.2 7 12 7 12Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+      <div class="metric-copy"><span class="metric-label">Регион</span><strong class="metric-value">КБР</strong></div>
+    </div>
+    <div class="instrument">
+      <svg class="metric-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h18v13H3zM7 4h10M3 11h18" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="metric-copy"><span class="metric-label">Тариф</span><strong class="metric-value">Не выбран</strong></div>
+    </div>
+  </div>
+</section>
+<footer class="footer"><span>KBR VPN © 2026</span><span>ЗАЮКОВО · КБР</span></footer>
 </main>
 
 <script>
@@ -473,6 +728,17 @@ async function prepareGate() {
   document.getElementById("gate-card").classList.add("photo-ready");
 }
 
+async function prepareWallpaper() {
+  const wallpaper = document.getElementById("app-wallpaper");
+  if (typeof wallpaper.decode === "function") await wallpaper.decode();
+  else if (!wallpaper.complete) await new Promise((resolve, reject) => {
+    wallpaper.addEventListener("load", resolve, {once: true});
+    wallpaper.addEventListener("error", reject, {once: true});
+  });
+  if (!wallpaper.naturalWidth) throw new Error("Горный фон недоступен");
+  document.body.classList.add("wallpaper-ready");
+}
+
 async function prepareManifest() {
   const response = await fetch("./manifest.json");
   if (!response.ok) throw new Error("Манифест недоступен");
@@ -498,6 +764,7 @@ async function startApp() {
   const tasks = [
     {name: "Подготовка приветствия…", run: prepareSplash, limit: 8000, fallback: () => art.classList.add("image-unavailable")},
     {name: "Загрузка изображения Заюково…", run: prepareGate, limit: 8000},
+    {name: "Загрузка горного фона…", run: prepareWallpaper, limit: 8000},
     {name: "Проверка настроек приложения…", run: prepareManifest, limit: 5000},
     {name: "Подготовка офлайн-доступа…", run: prepareOffline, limit: 10000},
     {name: "Подготовка интерфейса…", run: prepareInterface, limit: 1000}
