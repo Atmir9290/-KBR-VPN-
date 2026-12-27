@@ -10,6 +10,8 @@
 
 <title>KBR VPN</title>
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
 
 <style>
 * {
@@ -39,34 +41,87 @@ body {
 #welcome {
   position: fixed;
   inset: 0;
+  z-index: 9999;
   width: 100%;
   height: 100%;
   height: 100dvh;
-  z-index: 9999;
-  background: #080d14;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) 12px
+           max(16px, env(safe-area-inset-bottom));
   overflow: hidden;
-  animation: hideWelcome 1s ease 6s forwards;
+  background: #080d14;
+  transition: opacity .32s ease, visibility .32s ease;
 }
-
-#welcome img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  object-position: center center;
+#welcome[hidden] { display: none; }
+#welcome.ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.welcome-art {
+  position: relative;
+  width: min(100%, 520px, calc((100dvh - 122px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .62));
+  aspect-ratio: 941 / 1515;
+  overflow: hidden;
+  flex: 0 1 auto;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #102641, #080d14);
+}
+.welcome-art img {
   display: block;
+  width: 100%;
+  height: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
 }
-
-@keyframes hideWelcome {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+.welcome-art.image-unavailable img { display: none; }
+.welcome-fallback {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  gap: 18px;
+  font-size: clamp(24px, 7vw, 40px);
+  font-weight: 800;
+}
+.welcome-fallback small { color: #54d6a0; font-size: .55em; }
+.welcome-fallback span:last-child { color: #38aaff; font-size: .55em; }
+.welcome-art.image-loaded .welcome-fallback { display: none; }
+.welcome-loading {
+  width: min(83%, 340px);
+  text-align: left;
+}
+.loading-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: #b7c8d8;
+  min-height: 20px;
+}
+#loading-value { color: #54d6a0; font-variant-numeric: tabular-nums; font-weight: 700; }
+.loading-track {
+  height: 5px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #203447;
+}
+.loading-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #26baeb, #54d6a0);
+  box-shadow: 0 0 12px #54d6a0;
+  transition: width .22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  #welcome, .loading-fill { transition: none; }
 }
 
 /* ЛОГОТИП */
@@ -137,9 +192,24 @@ body {
 
 <body>
 
-<div id="welcome">
-  <img src="./splash.PNG" alt="KBR VPN">
+<div id="welcome" role="status" aria-label="Запуск KBR VPN">
+  <div class="welcome-art" id="welcome-art">
+    <div class="welcome-fallback" aria-hidden="true">
+      <span>KBR VPN</span>
+      <small>Фыкъеблагъэ!</small>
+      <span>Сау келигиз!</span>
+    </div>
+    <img id="welcome-image" src="./splash.PNG" alt="KBR VPN. Фыкъеблагъэ! Сау келигиз!" fetchpriority="high">
+  </div>
+  <div class="welcome-loading">
+    <div class="loading-label"><span id="loading-status" aria-live="polite">Запуск приложения…</span><span id="loading-value">0%</span></div>
+    <div id="loading-progress" class="loading-track" role="progressbar" aria-label="Подготовка приложения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div id="loading-fill" class="loading-fill"></div>
+    </div>
+  </div>
 </div>
+
+<main id="app" inert aria-hidden="true">
 
 <div class="logo">KBR VPN</div>
 <div class="subtitle">Твоя связь без границ</div>
@@ -159,6 +229,7 @@ body {
 </div>
 
 <div class="footer">KBR VPN © 2026</div>
+</main>
 
 <script>
 let connected = false;
@@ -173,11 +244,102 @@ function toggleVPN() {
     connected ? "ВЫКЛ" : "ВКЛ";
 }
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
+// Progress represents finished startup tasks, not elapsed time.
+const welcome = document.getElementById("welcome");
+const art = document.getElementById("welcome-art");
+const splash = document.getElementById("welcome-image");
+const app = document.getElementById("app");
+const progress = document.getElementById("loading-progress");
+const label = document.getElementById("loading-status");
+const value = document.getElementById("loading-value");
+const fill = document.getElementById("loading-fill");
+
+function deadline(promise, ms) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Время ожидания истекло")), ms);
+    })
+  ]).finally(() => clearTimeout(timer));
 }
+
+async function prepareSplash() {
+  if (typeof splash.decode === "function") await splash.decode();
+  else if (!splash.complete) await new Promise((resolve, reject) => {
+    splash.addEventListener("load", resolve, {once: true});
+    splash.addEventListener("error", reject, {once: true});
+  });
+  if (!splash.naturalWidth) throw new Error("Изображение недоступно");
+  art.classList.add("image-loaded");
+}
+
+async function prepareManifest() {
+  const response = await fetch("./manifest.json");
+  if (!response.ok) throw new Error("Манифест недоступен");
+  const manifest = await response.json();
+  if (!manifest.name || !manifest.start_url) throw new Error("Некорректный манифест");
+}
+
+async function prepareOffline() {
+  if (!("serviceWorker" in navigator)) return;
+  await navigator.serviceWorker.register("./sw.js");
+  // A registered worker may still be installing and downloading the cache.
+  await navigator.serviceWorker.ready;
+}
+
+function prepareInterface() {
+  if (!document.getElementById("connectButton") || !document.getElementById("status")) {
+    throw new Error("Интерфейс недоступен");
+  }
+  return Promise.resolve();
+}
+
+async function startApp() {
+  const tasks = [
+    {name: "Подготовка приветствия…", run: prepareSplash, limit: 8000, fallback: () => art.classList.add("image-unavailable")},
+    {name: "Проверка настроек приложения…", run: prepareManifest, limit: 5000},
+    {name: "Подготовка офлайн-доступа…", run: prepareOffline, limit: 10000},
+    {name: "Подготовка интерфейса…", run: prepareInterface, limit: 1000}
+  ];
+  let completed = 0;
+  let degraded = false;
+  function showProgress() {
+    const percent = Math.round(completed / tasks.length * 100);
+    value.textContent = percent + "%";
+    progress.setAttribute("aria-valuenow", String(percent));
+    fill.style.width = percent + "%";
+  }
+  // Start the fetches together. Update the indicator only upon settlement.
+  await Promise.all(tasks.map(async task => {
+    try {
+      await deadline(Promise.resolve().then(task.run), task.limit);
+    } catch (error) {
+      degraded = true;
+      if (task.fallback) task.fallback();
+      console.warn(task.name, error);
+    } finally {
+      task.done = true;
+      completed++;
+      showProgress();
+      label.textContent = tasks.find(candidate => !candidate.done)?.name || (degraded ? "Интерфейс готов" : "Готово");
+    }
+  }));
+
+  app.removeAttribute("inert");
+  app.removeAttribute("aria-hidden");
+  // Let the completed state render, then fade out; nothing is held for an artificial loading timer.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    welcome.classList.add("ready");
+    welcome.setAttribute("aria-hidden", "true");
+    welcome.addEventListener("transitionend", () => { welcome.hidden = true; }, {once: true});
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) welcome.hidden = true;
+    // Safety cleanup in browsers that do not emit transitionend.
+    setTimeout(() => { welcome.hidden = true; }, 400);
+  }));
+}
+
+startApp();
 </script>
 
 </body>
